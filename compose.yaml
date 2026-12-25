@@ -1,0 +1,13 @@
+services:
+  bingo:
+    build: .
+    restart: unless-stopped
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      DATA_DIR: /app/data
+    ports:
+      - "${BINGO_PORT:-3000}:3000"
+    volumes:
+      - bingo-data:/app/data
+volumes:
+  bingo-data:
